@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- HERO SECTION -->
+<div class="hero-section text-center text-white py-5"
+     style="background: linear-gradient(135deg,#0f2027,#203a43,#2c5364); border-radius:15px;">
+
+    <h1 class="display-4 fw-bold">AI-Powered Mental Health Detection</h1>
+
+    <p class="lead mt-3">
+        A smart system that analyzes emotions using text, images, live video, and social media data.
+    </p>
+
+    <a href="/analyze" class="btn btn-light btn-lg mt-4 px-5 shadow">
+        Start Analysis
+    </a>
+</div>
+
+<hr class="my-5">
+
+<!-- FEATURES SECTION -->
+<h3 class="text-center mb-4">🔍 Key Features</h3>
+
+<div class="row text-center g-4">
+
+    <!-- TEXT -->
+    <div class="col-md-4">
+        <div class="card shadow-lg p-4 h-100 border-0 feature-card">
+            <h4 class="mb-3">📝 Text Analysis</h4>
+            <p>
+                Analyze user text using NLP techniques to detect emotional tone, stress,
+                and early signs of depression.
+            </p>
+        </div>
+    </div>
+
+    <!-- IMAGE -->
+    <div class="col-md-4">
+        <div class="card shadow-lg p-4 h-100 border-0 feature-card">
+            <h4 class="mb-3">🖼 Image Analysis</h4>
+            <p>
+                Detect facial emotions such as happy, sad, and angry using
+                deep learning-based emotion recognition.
+            </p>
+        </div>
+    </div>
+
+    <!-- CHATBOT -->
+    <div class="col-md-4">
+        <div class="card shadow-lg p-4 h-100 border-0 feature-card">
+            <h4 class="mb-3">🤖 AI Chatbot</h4>
+            <p>
+                Interact with an AI assistant for emotional support,
+                positive affirmations, and guided relaxation.
+            </p>
+        </div>
+    </div>
+
+    <!-- WHATSAPP -->
+    <div class="col-md-6">
+        <div class="card shadow-lg p-4 h-100 border-0 feature-card">
+            <h4 class="mb-3">💬 WhatsApp Analysis</h4>
+            <p>
+                Upload exported WhatsApp chats to analyze emotional patterns
+                over time with flexible time-based filtering.
+            </p>
+        </div>
+    </div>
+
+    <!-- INSTAGRAM -->
+    <div class="col-md-6">
+        <div class="card shadow-lg p-4 h-100 border-0 feature-card">
+            <h4 class="mb-3">📱 Instagram Analysis</h4>
+            <p>
+                Analyze Instagram posts, captions, chats, and images from exported data
+                to understand behavioral and emotional trends.
+            </p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+
+    <div class="card shadow h-100">
+
+        <div class="card-body text-center">
+
+            <h1>🎤</h1>
+
+            <h4>Audio Emotion Analysis</h4>
+
+            <p>
+
+                Upload voice recordings and detect emotional state using
+                AI-based speech emotion recognition.
+
+            </p>
+
+            <a href="{{ url_for('audio') }}"
+               class="btn btn-warning">
+
+                Analyze Audio
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<hr class="my-5">
+
+<!-- EXTRA INFO SECTION -->
+<div class="card shadow p-4 text-center">
+
+    <h5 class="mb-3">🎯 What This System Does</h5>
+
+    <p>
+        This platform combines <strong>Artificial Intelligence, NLP, and Computer Vision</strong>
+        to perform multimodal mental health analysis. It helps identify emotional patterns,
+        stress levels, and early signs of mental health concerns.
+    </p>
+
+    <p class="text-muted">
+        ⚠️ This system is designed for awareness and early support only and does not replace professional medical advice.
+    </p>
+
+</div>
+
+{% endblock %}

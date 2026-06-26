@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">Prediction Result</h2>
+
+<div class="row justify-content-center">
+
+    {% if text_result %}
+    {% set label = text_result[0] %}
+    {% set confidence = text_result[1] %}
+
+    {% if label in ["Healthy", "Happy", "Neutral"] %}
+        {% set color = "success" %}
+    {% elif label in ["Depressed", "Sad", "Fear", "Angry"] %}
+        {% set color = "danger" %}
+    {% else %}
+        {% set color = "warning" %}
+    {% endif %}
+
+    <div class="col-md-5">
+        <div class="card shadow border-{{ color }} mb-4">
+            <div class="card-body text-center">
+                <h4>Text Analysis</h4>
+                <h2 class="text-{{ color }}">{{ label }}</h2>
+
+                <div class="progress mt-3">
+                    <div class="progress-bar bg-{{ color }}"
+                         role="progressbar"
+                         style="width: {{ confidence }}%">
+                        {{ confidence }}%
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+
+    {% if image_result %}
+    {% set label = image_result[0] %}
+    {% set confidence = image_result[1] %}
+
+    {% if label in ["Healthy", "Happy", "Neutral"] %}
+        {% set color = "success" %}
+    {% elif label in ["Depressed", "Sad", "Fear", "Angry"] %}
+        {% set color = "danger" %}
+    {% else %}
+        {% set color = "warning" %}
+    {% endif %}
+
+    <div class="col-md-5">
+        <div class="card shadow border-{{ color }} mb-4">
+            <div class="card-body text-center">
+                <h4>Image Analysis</h4>
+                <h2 class="text-{{ color }}">{{ label }}</h2>
+
+                <div class="progress mt-3">
+                    <div class="progress-bar bg-{{ color }}"
+                         role="progressbar"
+                         style="width: {{ confidence }}%">
+                        {{ confidence }}%
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+{% if prediction %}
+<div class="text-center mt-4">
+    <h3>Final Mental Health Status</h3>
+    <h2 class="text-primary">{{ prediction }}</h2>
+</div>
+
+{% endif %}
+
+<div class="text-center mt-4">
+    <a href="/analyze" class="btn btn-secondary">Analyze Again</a>
+</div>
+<h3>AI Generated Analysis</h3>
+<p>{{ summary }}</p>
+
+<h3>Recommendation</h3>
+<p>{{ recommendation }}</p>
+
+<p style="color:red;">
+⚠ This is an AI-based preliminary assessment and not a medical diagnosis.
+</p>
+{% endblock %}

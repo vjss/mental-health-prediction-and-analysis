@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" width="40">
+    Instagram Mental Health Analysis
+</h2>
+
+<div class="card p-4 shadow">
+
+    <div class="alert alert-success text-center">
+        🔒 Secure: ZIP data is processed in real-time and not stored
+    </div>
+
+    <!-- Upload ZIP -->
+    <form action="/instagram_predict" method="POST" enctype="multipart/form-data">
+
+        <label class="form-label">Upload Instagram Data (.zip)</label>
+        <input type="file" name="zipfile" class="form-control" required>
+
+        <div class="form-check mt-3">
+            <input class="form-check-input" type="checkbox" name="consent" required>
+            <label class="form-check-label">
+                I agree to provide data for temporary analysis (no storage)
+            </label>
+        </div>
+
+        <button class="btn btn-danger mt-3 w-100">Analyze</button>
+
+    </form>
+
+    <hr>
+
+    <!-- Instructions -->
+    <h5 class="text-center mt-4">📘 How to Export Instagram Data</h5>
+
+    <div class="row text-center mt-3">
+
+        <div class="col-md-3">
+            <a href="/instagram_android" class="btn btn-outline-primary w-100">📱 Android</a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/instagram_ios" class="btn btn-outline-primary w-100">🍎 iOS</a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/instagram_windows" class="btn btn-outline-primary w-100">💻 Windows</a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/instagram_linux" class="btn btn-outline-primary w-100">🐧 Linux</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

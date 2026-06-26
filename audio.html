@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Audio Emotion Analysis{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header text-white text-center rounded-top-4"
+                     style="background:linear-gradient(135deg,#4F46E5,#7C3AED);">
+
+                    <h2 class="fw-bold mb-1">
+                        🎤 Audio Emotion Recognition
+                    </h2>
+
+                    <p class="mb-0">
+                        Upload your voice and let AI analyze your emotional state.
+                    </p>
+
+                </div>
+
+                <div class="card-body p-5">
+
+                    <form action="{{ url_for('predict_audio_route') }}"
+                          method="POST"
+                          enctype="multipart/form-data">
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+
+                                Upload Audio File
+
+                            </label>
+
+                            <input
+
+                                type="file"
+
+                                name="audio"
+
+                                accept=".wav,.mp3,.m4a"
+
+                                class="form-control form-control-lg"
+
+                                required>
+
+                            <div class="form-text">
+
+                                Supported formats: WAV, MP3, M4A
+
+                            </div>
+
+                        </div>
+
+                        <div class="text-center mt-4">
+
+                            <button
+
+                                class="btn btn-lg px-5 text-white"
+
+                                style="background:linear-gradient(135deg,#4F46E5,#7C3AED);">
+
+                                🔍 Analyze Audio
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

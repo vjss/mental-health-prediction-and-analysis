@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">Live Webcam Emotion Detection</h2>
+
+<div class="text-center">
+    <img src="{{ url_for('video') }}" width="700" class="rounded shadow">
+</div>
+
+<div class="text-center mt-4">
+    <a href="/analyze" class="btn btn-secondary">Back</a>
+</div>
+
+{% endblock %}
